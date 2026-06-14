@@ -1,0 +1,14 @@
+version: "2"
+sql:
+  - schema: "../migrations/sqlite"
+    queries: "queries/sqlite"
+    engine: "sqlite"
+    gen:
+      go:
+        package: "litestore"
+        out: "../internal/store/litestore"
+        emit_json_tags: false
+        emit_prepared_queries: false
+        emit_interface: false
+        emit_exact_table_names: false
+        emit_empty_slices: true

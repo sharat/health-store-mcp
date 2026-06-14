@@ -1,0 +1,70 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    name: Build and release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: true
+
+      - name: Install just
+        uses: extractions/setup-just@v2
+
+      - name: Build release binaries
+        run: |
+          mkdir -p dist
+          for pair in darwin-amd64 darwin-arm64 linux-386 linux-amd64 linux-arm64 linux-armv7 windows-amd64 windows-arm64 freebsd-amd64 freebsd-arm64; do
+            os=${pair%-*}
+            arch=${pair#*-}
+            rm -rf bin
+            if [ "$arch" = "armv7" ]; then
+              GOOS="$os" GOARCH=arm GOARM=7 just build
+              cp bin/mcp-server "dist/mcp-server-${os}-arm"
+            else
+              GOOS="$os" GOARCH="$arch" just build
+              if [ "$os" = "windows" ]; then
+                cp bin/mcp-server "dist/mcp-server-${pair}.exe"
+              else
+                cp bin/mcp-server "dist/mcp-server-${pair}"
+              fi
+            fi
+          done
+
+      - name: Create release archives
+        run: |
+          cd dist
+          for f in mcp-server-*; do
+            if [[ "$f" == *.exe ]]; then
+              base="${f%.exe}"
+              zip "${base}.zip" "$f"
+            else
+              tar -czf "${f}.tar.gz" "$f"
+            fi
+          done
+          rm -f mcp-server-*[^.tar.gz][^.zip]
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
