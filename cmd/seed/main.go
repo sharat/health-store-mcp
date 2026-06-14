@@ -93,7 +93,7 @@ func main() {
 
 	// Workout.
 	workout := model.Workout{
-		Source:       "strava",
+		Source:       "whoop",
 		ActivityType: "Run",
 		StartTime:    today.Add(18 * time.Hour),
 		EndTime:      today.Add(18*time.Hour + 45*time.Minute),

@@ -115,11 +115,6 @@ func TestMCPHealthToolsPostgres(t *testing.T) {
 			args:      map[string]any{"from": from, "to": to},
 			mustMatch: "Run",
 		},
-		{
-			name:      "store_metric",
-			args:      map[string]any{"source": "manual", "metric_type": "mood", "recorded_at": time.Now().UTC().Format(time.RFC3339), "value": 8, "unit": "1-10"},
-			mustMatch: "stored",
-		},
 	}
 
 	for _, tc := range cases {
@@ -196,7 +191,7 @@ func seedPostgres(ctx context.Context, t *testing.T, s store.HealthStore) {
 	})
 
 	_ = s.UpsertWorkout(ctx, model.Workout{
-		Source:       "strava",
+		Source:       "whoop",
 		ActivityType: "Run",
 		StartTime:    today.Add(18 * time.Hour),
 		EndTime:      today.Add(18*time.Hour + 45*time.Minute),

@@ -1,8 +1,7 @@
 # health-store-mcp
 
 A personal health-data MCP server in Go. It sits between Claude and a database
-(Postgres or SQLite) storing normalized health data from Whoop, Apple Health,
-and Strava.
+(Postgres or SQLite) storing normalized health data from Whoop.
 
 ## Quick install from GitHub
 
@@ -267,8 +266,6 @@ Settings → Actions → General → Workflow permissions.
 After this skeleton, separate prompts/sessions can add:
 
 - `cmd/sync-whoop` — Whoop API sync
-- `cmd/sync-strava` — Strava API sync
-- `cmd/import-apple-health` — Apple Health export XML/zip parser
 - Optional downsampling/rollup job for `hr_samples`
 
 ## License

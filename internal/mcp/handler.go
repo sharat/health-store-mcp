@@ -29,7 +29,7 @@ func (h *Handler) Register(s *server.MCPServer) {
 	s.AddTool(
 		mcp.NewTool("query_health_metrics",
 			mcp.WithDescription("Query normalized health metrics by source, type, and time range."),
-			mcp.WithString("source", mcp.Description("Optional data source filter (whoop, apple_health, strava)")),
+			mcp.WithString("source", mcp.Description("Optional data source filter (whoop)")),
 			mcp.WithString("metric_type", mcp.Description("Optional metric type filter (recovery_pct, hrv_ms, rhr_bpm, spo2_pct, strain, etc.)")),
 			mcp.WithString("from", mcp.Required(), mcp.Description("Start ISO-8601 timestamp")),
 			mcp.WithString("to", mcp.Required(), mcp.Description("End ISO-8601 timestamp")),
