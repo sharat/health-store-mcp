@@ -4,7 +4,7 @@ go 1.25.7
 
 require (
 	github.com/jackc/pgx/v5 v5.10.0
-	github.com/mark3labs/mcp-go v0.54.1
+	github.com/mark3labs/mcp-go v0.55.0
 	github.com/pressly/goose/v3 v3.27.1
 	modernc.org/sqlite v1.52.0
 )
